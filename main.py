@@ -87,26 +87,37 @@ def delete_book(books):
         print("Введите число.")
 
 
+def search_book(books):
+    query = input("Введите автора или название для поиска: ").lower()
+    results = [b for b in books if query in b['author'].lower() or query in b['title'].lower()]
+
+    if not results:
+        print("Ничего не найдено.")
+        return
+
+    for i, book in enumerate(results, 1):
+        print(f"{i}. {book['author']} — «{book['title']}» ({book['score']}/5)")
+
+
 def main():
     while True:
         books = load_books()
         print("\n--- ТРЕКЕР КНИГ ---")
-        print(
-            "1. Добавить книгу\n2. Показать все книги\n3. Показать среднюю оценку\n4. Статистика по авторам\n5. Удалить книгу\n6. Выход")
+        print("1. Добавить\n2. Показать все\n3. Статистика\n4. Удалить\n5. Поиск\n6. Выход")
         choice = input("Выберите действие: ")
 
         if choice == '1':
             add_book(books)
         elif choice == '2':
             show_all_books(books)
-        elif choice == '3' or choice == '4':
+        elif choice == '3':
             show_stats(books)
-        elif choice == '5':
+        elif choice == '4':
             delete_book(books)
+        elif choice == '5':
+            search_book(books)
         elif choice == '6':
             break
-        else:
-            print("Неверный ввод.")
 
 
 if __name__ == "__main__":
